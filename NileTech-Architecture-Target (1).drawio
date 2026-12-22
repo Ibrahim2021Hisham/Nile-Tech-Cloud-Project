@@ -1,0 +1,363 @@
+<mxfile host="Electron">
+  <diagram name="NileTech Target Architecture" id="nt-target">
+    <mxGraphModel dx="1524" dy="809" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1950" pageHeight="1560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=18;fontColor=#0B3C5D;" value="&lt;b&gt;NileTech Hybrid Cloud: Target Architecture&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="1700" x="30" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#605E5C;" value="Identity and database in Azure, sensitive ERP and file workloads kept on-premises, hybrid VPN, backup and disaster recovery in a second region" vertex="1">
+          <mxGeometry height="18" width="1700" x="30" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="gband" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=left;spacingTop=4;spacingLeft=8;fontSize=11;fontStyle=1;strokeWidth=2;dashed=1;" value="GLOBAL AND SUBSCRIPTION-LEVEL SERVICES" vertex="1">
+          <mxGeometry height="150" width="1870" x="30" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="entra" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/identity/Azure_Active_Directory.svg;" value="Microsoft Entra ID&lt;br&gt;users, groups, RBAC" vertex="1">
+          <mxGeometry height="50" width="50" x="80" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="policy" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/management_governance/Policy.svg;" value="Azure Policy&lt;br&gt;locations, tags" vertex="1">
+          <mxGeometry height="50" width="50" x="250" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="clients" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/identity/Users.svg;" value="Users&lt;br&gt;(employees, partners)" vertex="1">
+          <mxGeometry height="50" width="50" x="430" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="fd" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;image=img/lib/azure2/networking/Front_Doors.svg;" value="Azure Front Door + WAF&lt;br&gt;origin group: primary, DR" vertex="1">
+          <mxGeometry height="50" width="50" x="640" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="def" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;image=img/lib/azure2/security/Security_Center.svg;" value="Defender for Cloud&lt;br&gt;CSPM posture and&lt;br&gt;recommendations" vertex="1">
+          <mxGeometry height="50" width="50" x="1010" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="gnote" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#605E5C;" value="Entra ID, Azure Policy and Defender for Cloud apply to both regions at subscription scope." vertex="1">
+          <mxGeometry height="60" width="620" x="1250" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cf" edge="1" parent="1" source="clients" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0078D4;strokeWidth=2;fontSize=10;fontColor=#323130;labelBackgroundColor=#FFFFFF;" target="fd" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="regA" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#0B3C5D;verticalAlign=top;align=left;spacingTop=4;spacingLeft=8;fontSize=12;fontStyle=1;strokeWidth=3;" value="AZURE SPAIN CENTRAL (primary region)" vertex="1">
+          <mxGeometry height="900" width="1180" x="30" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="hub" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#0078D4;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=11;fontStyle=1;strokeWidth=2;" value="HUB: vnet-hub-pri 10.10.0.0/16" vertex="1">
+          <mxGeometry height="530" width="330" x="50" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="fws" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;" value="AzureFirewallSubnet 10.10.0.0/26" vertex="1">
+          <mxGeometry height="100" width="290" x="70" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="fw" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/networking/Firewalls.svg;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="90" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="fwt" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#605E5C;" value="Azure Firewall (Basic), management subnet 10.10.3.0/26. Spokes route 0.0.0.0/0 through it." vertex="1">
+          <mxGeometry height="56" width="215" x="140" y="372" as="geometry" />
+        </mxCell>
+        <mxCell id="bas" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;" value="AzureBastionSubnet 10.10.2.0/26" vertex="1">
+          <mxGeometry height="100" width="290" x="70" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="bast" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/networking/Bastions.svg;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="90" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="bast_t" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#605E5C;" value="Azure Bastion: RDP/SSH to Azure VMs without public IPs." vertex="1">
+          <mxGeometry height="56" width="215" x="140" y="482" as="geometry" />
+        </mxCell>
+        <mxCell id="gws" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#F7630C;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;" value="GatewaySubnet 10.10.1.0/27" vertex="1">
+          <mxGeometry height="100" width="290" x="70" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="vpngw" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/networking/Virtual_Network_Gateways.svg;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="90" y="595" as="geometry" />
+        </mxCell>
+        <mxCell id="gw_t" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#605E5C;" value="VPN gateway vpngw-hub-pri (route-based). Gateway transit for the spokes." vertex="1">
+          <mxGeometry height="56" width="215" x="140" y="592" as="geometry" />
+        </mxCell>
+        <mxCell id="hres" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;dashed=1;" value="Hub-level resources (outside the subnets)" vertex="1">
+          <mxGeometry height="135" width="290" x="70" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="pip" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/networking/Public_IP_Addresses.svg;" value="Gateway public IP" vertex="1">
+          <mxGeometry height="40" width="40" x="100" y="712" as="geometry" />
+        </mxCell>
+        <mxCell id="lng" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/networking/Local_Network_Gateways.svg;" value="Local network gateway&lt;br&gt;192.168.10.0/24, 10.99.0.0/24" vertex="1">
+          <mxGeometry height="40" width="40" x="240" y="712" as="geometry" />
+        </mxCell>
+        <mxCell id="prod" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#0078D4;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=11;fontStyle=1;strokeWidth=2;" value="SPOKE-PROD: vnet-prod-pri 10.11.0.0/16" vertex="1">
+          <mxGeometry height="530" width="420" x="410" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="web" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;" value="snet-web 10.11.1.0/24 (dedicated Application Gateway subnet)" vertex="1">
+          <mxGeometry height="100" width="380" x="430" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="agw" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/networking/Application_Gateways.svg;" value="" vertex="1">
+          <mxGeometry height="45" width="45" x="450" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="agw_t" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#605E5C;" value="Application Gateway WAF_v2. Backend: ERP01 over the VPN (IP-based). nsg-web-pri allows Front Door and GatewayManager only." vertex="1">
+          <mxGeometry height="58" width="295" x="510" y="372" as="geometry" />
+        </mxCell>
+        <mxCell id="idn" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;" value="snet-identity 10.11.4.0/24" vertex="1">
+          <mxGeometry height="100" width="380" x="430" y="445" as="geometry" />
+        </mxCell>
+        <mxCell id="dc01" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/compute/Virtual_Machine.svg;" value="" vertex="1">
+          <mxGeometry height="45" width="45" x="450" y="485" as="geometry" />
+        </mxCell>
+        <mxCell id="dc01_t" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#605E5C;" value="DC01 (migrated) 10.11.4.10: AD DS and DNS. nsg-identity-pri allows AD ports from on-premises and the spoke." vertex="1">
+          <mxGeometry height="58" width="295" x="510" y="482" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;" value="snet-db 10.11.3.0/24" vertex="1">
+          <mxGeometry height="100" width="380" x="430" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="sql01" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/compute/Virtual_Machine.svg;" value="" vertex="1">
+          <mxGeometry height="45" width="45" x="450" y="595" as="geometry" />
+        </mxCell>
+        <mxCell id="sql01_t" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#605E5C;" value="SQL01 (migrated) 10.11.3.10: SQL Server, database NileTechERP. nsg-db-pri allows 1433 from on-premises only." vertex="1">
+          <mxGeometry height="58" width="295" x="510" y="592" as="geometry" />
+        </mxCell>
+        <mxCell id="app" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;dashed=1;" value="snet-app 10.11.2.0/24 (reserved)" vertex="1">
+          <mxGeometry height="80" width="380" x="430" y="665" as="geometry" />
+        </mxCell>
+        <mxCell id="app_t" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#605E5C;" value="No workload: ERP01 stays on-premises. Reserved for future application tier." vertex="1">
+          <mxGeometry height="50" width="360" x="440" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="mgmt" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#0078D4;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=11;fontStyle=1;strokeWidth=2;" value="SPOKE-MGMT: vnet-mgmt-pri 10.12.0.0/16" vertex="1">
+          <mxGeometry height="170" width="330" x="860" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="adm" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;" value="snet-admin 10.12.1.0/24" vertex="1">
+          <mxGeometry height="105" width="290" x="880" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="admvm" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/compute/Virtual_Machine.svg;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="895" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="adm_t" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#605E5C;" value="Administration VM, reachable through Bastion only (nsg-admin-pri)." vertex="1">
+          <mxGeometry height="60" width="220" x="945" y="372" as="geometry" />
+        </mxCell>
+        <mxCell id="svc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#107C10;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;dashed=1;" value="Regional services (Spain Central)" vertex="1">
+          <mxGeometry height="420" width="330" x="860" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="law" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/management_governance/Log_Analytics_Workspaces.svg;" value="Log Analytics&lt;br&gt;law-nt-pri" vertex="1">
+          <mxGeometry height="45" width="45" x="890" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="mon" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/management_governance/Monitor.svg;" value="Azure Monitor&lt;br&gt;metrics, logs" vertex="1">
+          <mxGeometry height="45" width="45" x="1000" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="alr" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/management_governance/Alerts.svg;" value="Alert rules&lt;br&gt;VPN, VM, backup" vertex="1">
+          <mxGeometry height="45" width="45" x="1105" y="525" as="geometry" />
+        </mxCell>
+        <mxCell id="rsv" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/management_governance/Recovery_Services_Vaults.svg;" value="Recovery Services&lt;br&gt;vault rsv-nt-pri" vertex="1">
+          <mxGeometry height="45" width="45" x="890" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="kv" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/security/Key_Vaults.svg;" value="Key Vault&lt;br&gt;kv-nt-pri" vertex="1">
+          <mxGeometry height="45" width="45" x="1000" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="nw" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/networking/Network_Watcher.svg;" value="Network Watcher" vertex="1">
+          <mxGeometry height="45" width="45" x="1105" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="mig" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=top;verticalAlign=bottom;align=center;image=img/lib/azure2/migrate/Azure_Migrate.svg;" value="Azure Migrate&lt;br&gt;project" vertex="1">
+          <mxGeometry height="45" width="45" x="1105" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_t" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#605E5C;" value="Azure Backup (daily): DC01 and SQL01. Azure Monitor Agent on Azure VMs and the Arc agent on on-premises servers send logs to Log Analytics." vertex="1">
+          <mxGeometry height="130" width="215" x="875" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="regB" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#0B3C5D;verticalAlign=top;align=left;spacingTop=4;spacingLeft=8;fontSize=12;fontStyle=1;strokeWidth=3;" value="AZURE GERMANY WEST CENTRAL (DR region)" vertex="1">
+          <mxGeometry height="900" width="640" x="1260" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="hubd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#0078D4;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=11;fontStyle=1;strokeWidth=2;" value="HUB-DR: vnet-hub-sec 10.20.0.0/16" vertex="1">
+          <mxGeometry height="410" width="290" x="1280" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="fwd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;" value="AzureFirewallSubnet 10.20.0.0/26" vertex="1">
+          <mxGeometry height="95" width="260" x="1295" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="fwdi" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/networking/Firewalls.svg;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1310" y="372" as="geometry" />
+        </mxCell>
+        <mxCell id="fwdt" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#605E5C;" value="Azure Firewall (Basic), management subnet 10.20.3.0/26." vertex="1">
+          <mxGeometry height="56" width="190" x="1360" y="368" as="geometry" />
+        </mxCell>
+        <mxCell id="gwd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#F7630C;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;" value="GatewaySubnet 10.20.1.0/27" vertex="1">
+          <mxGeometry height="95" width="260" x="1295" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="drgw" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/networking/Virtual_Network_Gateways.svg;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1310" y="477" as="geometry" />
+        </mxCell>
+        <mxCell id="drgw_t" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#605E5C;" value="DR VPN gateway: standby connection to the on-premises site." vertex="1">
+          <mxGeometry height="56" width="190" x="1360" y="473" as="geometry" />
+        </mxCell>
+        <mxCell id="hresd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;dashed=1;" value="Hub-level resources" vertex="1">
+          <mxGeometry height="140" width="260" x="1295" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="pipd" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/networking/Public_IP_Addresses.svg;" value="Gateway public IP" vertex="1">
+          <mxGeometry height="40" width="40" x="1320" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="lngd" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/networking/Local_Network_Gateways.svg;" value="Local network gateway&lt;br&gt;(on-premises)" vertex="1">
+          <mxGeometry height="40" width="40" x="1440" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="spd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#0078D4;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=11;fontStyle=1;strokeWidth=2;" value="SPOKE-DR: vnet-dr-sec 10.21.0.0/16" vertex="1">
+          <mxGeometry height="410" width="290" x="1590" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="webd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;" value="snet-web-dr 10.21.1.0/24" vertex="1">
+          <mxGeometry height="95" width="260" x="1605" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="agwd" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/networking/Application_Gateways.svg;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1620" y="372" as="geometry" />
+        </mxCell>
+        <mxCell id="agwd_t" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#605E5C;" value="Application Gateway WAF_v2 (Front Door origin, priority 2)." vertex="1">
+          <mxGeometry height="56" width="190" x="1670" y="368" as="geometry" />
+        </mxCell>
+        <mxCell id="idnd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;" value="snet-identity-dr 10.21.4.0/24" vertex="1">
+          <mxGeometry height="95" width="260" x="1605" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="dcd" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/compute/Virtual_Machine.svg;opacity=45;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1620" y="477" as="geometry" />
+        </mxCell>
+        <mxCell id="dcd_t" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#605E5C;" value="DC01 replica (ASR), started on failover." vertex="1">
+          <mxGeometry height="56" width="190" x="1670" y="473" as="geometry" />
+        </mxCell>
+        <mxCell id="dbd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;" value="snet-db-dr 10.21.3.0/24" vertex="1">
+          <mxGeometry height="95" width="260" x="1605" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="sqld" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/compute/Virtual_Machine.svg;opacity=45;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="1620" y="582" as="geometry" />
+        </mxCell>
+        <mxCell id="sqld_t" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#605E5C;" value="SQL01 replica (ASR), started on failover." vertex="1">
+          <mxGeometry height="56" width="190" x="1670" y="578" as="geometry" />
+        </mxCell>
+        <mxCell id="drsvc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8764B8;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;dashed=1;" value="DR services (Germany West Central)" vertex="1">
+          <mxGeometry height="300" width="600" x="1280" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="rsvd" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/management_governance/Recovery_Services_Vaults.svg;" value="Recovery Services&lt;br&gt;vault rsv-nt-dr" vertex="1">
+          <mxGeometry height="45" width="45" x="1330" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="drsvc_t" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#605E5C;" value="Azure Site Recovery replicates DC01 and SQL01 from Spain Central. Replicas stay deallocated until a failover; targets are in the DR runbook." vertex="1">
+          <mxGeometry height="120" width="410" x="1450" y="765" as="geometry" />
+        </mxCell>
+        <mxCell id="onp" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=left;spacingTop=4;spacingLeft=8;fontSize=11;fontStyle=1;strokeWidth=2;" value="SIMULATED ON-PREMISES SITE: vnet-onprem-sim-es 192.168.0.0/16" vertex="1">
+          <mxGeometry height="330" width="1140" x="70" y="1190" as="geometry" />
+        </mxCell>
+        <mxCell id="host" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=left;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;" value="Hyper-V host vm-hyperv-host (192.168.10.4)" vertex="1">
+          <mxGeometry height="270" width="1100" x="90" y="1230" as="geometry" />
+        </mxCell>
+        <mxCell id="rras" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/networking/Virtual_Network_Gateways.svg;" value="RRAS&lt;br&gt;site-to-site endpoint" vertex="1">
+          <mxGeometry height="40" width="40" x="110" y="1280" as="geometry" />
+        </mxCell>
+        <mxCell id="pipo" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/networking/Public_IP_Addresses.svg;" value="Host&lt;br&gt;public IP" vertex="1">
+          <mxGeometry height="40" width="40" x="230" y="1280" as="geometry" />
+        </mxCell>
+        <mxCell id="nsgo" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/networking/Network_Security_Groups.svg;" value="nsg-onprem-vpn&lt;br&gt;UDP 500, 4500" vertex="1">
+          <mxGeometry height="40" width="40" x="330" y="1280" as="geometry" />
+        </mxCell>
+        <mxCell id="nest" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=center;spacingTop=4;spacingLeft=8;fontSize=10;fontStyle=1;strokeWidth=2;dashed=1;" value="Nested network vsw-internal 10.99.0.0/24&lt;br&gt;NAT for internet only, VPN traffic is routed" vertex="1">
+          <mxGeometry height="225" width="640" x="420" y="1265" as="geometry" />
+        </mxCell>
+        <mxCell id="erp" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/compute/Virtual_Machine.svg;" value="ERP01 10.99.0.30&lt;br&gt;IIS, ERP app&lt;br&gt;stays on-premises" vertex="1">
+          <mxGeometry height="45" width="45" x="450" y="1318" as="geometry" />
+        </mxCell>
+        <mxCell id="fs" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/compute/Virtual_Machine.svg;" value="FS01 10.99.0.40&lt;br&gt;file shares&lt;br&gt;stays on-premises" vertex="1">
+          <mxGeometry height="45" width="45" x="570" y="1318" as="geometry" />
+        </mxCell>
+        <mxCell id="dc02" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/compute/Virtual_Machine.svg;" value="DC02 10.99.0.11&lt;br&gt;on-premises DC&lt;br&gt;local sign-in" vertex="1">
+          <mxGeometry height="45" width="45" x="690" y="1318" as="geometry" />
+        </mxCell>
+        <mxCell id="dcold" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/compute/Virtual_Machine.svg;opacity=45;" value="DC01 original&lt;br&gt;decommissioned&lt;br&gt;powered off" vertex="1">
+          <mxGeometry height="45" width="45" x="810" y="1318" as="geometry" />
+        </mxCell>
+        <mxCell id="sqlold" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/compute/Virtual_Machine.svg;opacity=45;" value="SQL01 original&lt;br&gt;decommissioned&lt;br&gt;powered off" vertex="1">
+          <mxGeometry height="45" width="45" x="930" y="1318" as="geometry" />
+        </mxCell>
+        <mxCell id="prov" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/migrate/Azure_Migrate.svg;" value="Hyper-V replication&lt;br&gt;provider" vertex="1">
+          <mxGeometry height="45" width="45" x="1100" y="1290" as="geometry" />
+        </mxCell>
+        <mxCell id="arc" parent="1" style="aspect=fixed;html=1;points=[];image;fontSize=10;fontColor=#323130;verticalLabelPosition=bottom;verticalAlign=top;align=center;image=img/lib/azure2/management_governance/Azure_Arc.svg;" value="Azure Arc agent" vertex="1">
+          <mxGeometry height="40" width="40" x="1150" y="1395" as="geometry" />
+        </mxCell>
+        <mxCell id="leg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8A8886;verticalAlign=top;align=left;spacingTop=4;spacingLeft=8;fontSize=11;fontStyle=1;strokeWidth=2;" value="Legend" vertex="1">
+          <mxGeometry height="330" width="640" x="1260" y="1190" as="geometry" />
+        </mxCell>
+        <mxCell id="legt" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#323130;" value="&lt;font color=&#39;#0078D4&#39;&gt;&lt;b&gt;&amp;#9473;&amp;#9473;&lt;/b&gt;&lt;/font&gt; VNet peering and user traffic&lt;br&gt;&lt;br&gt;&lt;font color=&#39;#F7630C&#39;&gt;&lt;b&gt;&amp;#9473;&amp;#9473;&lt;/b&gt;&lt;/font&gt; Site-to-Site VPN (solid: primary, dashed: standby to DR gateway)&lt;br&gt;&lt;br&gt;&lt;font color=&#39;#8764B8&#39;&gt;&lt;b&gt;&amp;#9473;&amp;#9473;&lt;/b&gt;&lt;/font&gt; Azure Site Recovery replication, Spain Central to Germany West Central&lt;br&gt;&lt;br&gt;&lt;font color=&#39;#107C10&#39;&gt;&lt;b&gt;&amp;#9473;&amp;#9473;&lt;/b&gt;&lt;/font&gt; Monitoring, security posture, backup and Arc flows (dashed)&lt;br&gt;&lt;br&gt;Gray dashed boxes: reserved subnets, hub-level resources, decommissioned or standby items.&lt;br&gt;&lt;br&gt;Domain controllers: DC01 (Azure) and DC02 (on-premises) replicate over the VPN. ERP01 and FS01 authenticate against DC02 if the tunnel is down." vertex="1">
+          <mxGeometry height="280" width="600" x="1280" y="1225" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fd1" edge="1" parent="1" source="fd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0078D4;strokeWidth=2;fontSize=10;fontColor=#323130;labelBackgroundColor=#FFFFFF;" target="web" value="origin priority 1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="665" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_fd2" edge="1" parent="1" source="fd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0078D4;strokeWidth=2;fontSize=10;fontColor=#323130;labelBackgroundColor=#FFFFFF;dashed=1;" target="webd" value="origin priority 2 (failover)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="665" y="226" />
+              <mxPoint x="1735" y="226" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_def" edge="1" parent="1" source="def" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#107C10;strokeWidth=2;fontSize=10;fontColor=#323130;labelBackgroundColor=#FFFFFF;dashed=1;" target="regA" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p1" edge="1" parent="1" source="hub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0078D4;strokeWidth=3;fontSize=10;fontColor=#323130;labelBackgroundColor=#FFFFFF;" target="prod" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p2" edge="1" parent="1" source="hub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0078D4;strokeWidth=3;fontSize=10;fontColor=#323130;labelBackgroundColor=#FFFFFF;" target="mgmt" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="215" y="272" />
+              <mxPoint x="1025" y="272" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_p3" edge="1" parent="1" source="hubd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0078D4;strokeWidth=3;fontSize=10;fontColor=#323130;labelBackgroundColor=#FFFFFF;" target="spd" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_vpn" edge="1" parent="1" source="vpngw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#F7630C;strokeWidth=4;fontSize=10;fontColor=#323130;labelBackgroundColor=#FFFFFF;" target="rras" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="40" y="615" />
+              <mxPoint x="40" y="1302" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_vpn2" edge="1" parent="1" source="onp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#F7630C;strokeWidth=3;fontSize=10;fontColor=#323130;labelBackgroundColor=#FFFFFF;dashed=1;" target="drgw" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1235" y="1355" />
+              <mxPoint x="1235" y="497" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sql" edge="1" parent="1" source="erp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0078D4;strokeWidth=2;fontSize=10;fontColor=#323130;labelBackgroundColor=#FFFFFF;dashed=1;" target="sql01" value="SQL 1433 over the VPN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ad" edge="1" parent="1" source="dc02" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0078D4;strokeWidth=2;fontSize=10;fontColor=#323130;labelBackgroundColor=#FFFFFF;dashed=1;" target="idn" value="AD replication, DNS, Kerberos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="712" y="1100" />
+              <mxPoint x="820" y="1100" />
+              <mxPoint x="820" y="495" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_agw" edge="1" parent="1" source="agw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0078D4;strokeWidth=2;fontSize=10;fontColor=#323130;labelBackgroundColor=#FFFFFF;dashed=1;" target="erp" value="AppGW backend (HTTPS)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="395" y="397" />
+              <mxPoint x="395" y="1250" />
+              <mxPoint x="472" y="1250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_arc" edge="1" parent="1" source="arc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#107C10;strokeWidth=2;fontSize=10;fontColor=#323130;labelBackgroundColor=#FFFFFF;dashed=1;" target="svc" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_prov" edge="1" parent="1" source="prov" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0078D4;strokeWidth=2;fontSize=10;fontColor=#323130;labelBackgroundColor=#FFFFFF;dashed=1;" target="mig" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_asr" edge="1" parent="1" source="prod" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#8764B8;strokeWidth=3;fontSize=10;fontColor=#323130;labelBackgroundColor=#FFFFFF;" target="drsvc" value="ASR replication (DC01, SQL01)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="1060" />
+              <mxPoint x="1340" y="1060" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vpnl" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#C04000;" value="Site-to-Site VPN&lt;br&gt;IPsec, IKEv2" vertex="1">
+          <mxGeometry height="40" width="150" x="58" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="vpn2l" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=10;fontColor=#C04000;" value="Standby Site-to-Site VPN&lt;br&gt;to the DR gateway" vertex="1">
+          <mxGeometry height="40" width="200" x="1262" y="1075" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
