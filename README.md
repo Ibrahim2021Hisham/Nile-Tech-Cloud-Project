@@ -19,7 +19,7 @@ The solution demonstrates an end-to-end cloud infrastructure approach, balancing
 The following diagram illustrates the overall NileTech infrastructure and its integration with Microsoft Azure services.
 
 <p align="center">
-  <img src="./niletech-architecture-target.drawio.png" alt="NileTech Azure Hybrid Cloud Architecture" width="100%"/>
+  <img src="./NileTech-Architecture-Target.drawio.png" alt="NileTech Azure Hybrid Cloud Architecture" width="100%"/>
 </p>
 
 ## 3. Business Requirements
