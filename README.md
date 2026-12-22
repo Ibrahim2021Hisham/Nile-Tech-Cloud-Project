@@ -1,64 +1,156 @@
-# NileTech Hybrid Cloud Migration and DR
+# NileTech | Hybrid Cloud Migration & Disaster Recovery
 
-**Prepared by:** Ibrahim Hisham Alkhouly
+**Project Author:** Ibrahim Hisham Alkhouly  
+**Platform:** Microsoft Azure  
+**Project Type:** Enterprise Cloud Migration & Hybrid Infrastructure
 
-## Overview
-NileTech is a lab company scenario: four Windows servers on a simulated on-premises Hyper-V site are to be moved to Microsoft Azure over a hub-spoke network, with hybrid connectivity, monitoring, security, backup and a disaster recovery design.
+---
 
-## Requirements
+## 1. Project Overview
 
-### Business requirements
-- Move the ERP workloads to Azure with minimal downtime.
-- Keep users and servers able to authenticate against the company domain.
-- Protect data with backup and a documented recovery procedure.
-- Control cost: deallocate or delete resources when idle.
+NileTech is an enterprise infrastructure migration lab simulating the transition of a manufacturing company's traditional on-premises environment into a Microsoft Azure hybrid cloud architecture.
 
-### Functional requirements
-- Hub-spoke network with segmented subnets, NSGs and route tables.
-- Discovery, assessment and wave planning with Azure Migrate.
-- Migration of DC01, SQL01, ERP01 and FS01.
-- Site-to-Site VPN between Azure and the on-premises site.
-- Central monitoring, security posture and backup with tested restore.
+The project focuses on building a governed Azure Landing Zone, implementing a secure Hub-and-Spoke network, assessing and migrating workloads using Azure Migrate, establishing hybrid connectivity, and implementing centralized monitoring, security, backup, and disaster recovery planning.
 
-### Non-functional requirements
-- Availability target: 99.9% for the ERP system.
-- RTO / RPO targets: database 1 h / 15 min, application 2 h / 30 min, files 4 h / 1 h.
-- No public IP on workload servers; least-privilege access.
+The solution demonstrates an end-to-end cloud infrastructure approach, balancing security, availability, operational efficiency, and cost optimization.
 
-### Prerequisites
-- Azure subscription with permission to create resources, policies and role assignments.
-- Allowed region (primary: Spain Central) and enough vCPU quota (this lab has 6).
-- A VM size that supports nested virtualization for the Hyper-V host.
-- Windows Server and SQL Server installation media or evaluation licences.
-- Azure Cloud Shell or Azure CLI.
+## 2. Architecture Diagram
 
-## Environment
-| Server | Role | On-premises IP |
+The following diagram illustrates the overall NileTech infrastructure and its integration with Microsoft Azure services.
+
+<p align="center">
+  <img src="./niletech-architecture-target.drawio.png" alt="NileTech Azure Hybrid Cloud Architecture" width="100%"/>
+</p>
+
+## 3. Business Requirements
+
+- Modernize the company's legacy infrastructure through Azure cloud adoption.
+- Maintain secure connectivity between cloud and on-premises environments.
+- Minimize service disruption during workload migration.
+- Ensure reliable authentication and access to enterprise resources.
+- Implement centralized monitoring, security, and backup.
+- Establish a documented disaster recovery strategy.
+- Optimize cloud resource consumption and operational costs.
+
+## 4. Infrastructure Environment
+
+The simulated on-premises environment consists of four Windows Server workloads hosted on a Hyper-V environment using nested virtualization.
+
+| Server | Role | On-Premises IP |
 |---|---|---|
-| DC01 | Active Directory, DNS | 10.99.0.10 |
-| SQL01 | SQL Server | 10.99.0.20 |
-| ERP01 | ERP web application (IIS) | 10.99.0.30 |
-| FS01 | File server | 10.99.0.40 |
+| DC01 | Active Directory & DNS | 10.99.0.10 |
+| SQL01 | Microsoft SQL Server | 10.99.0.20 |
+| ERP01 | ERP Application (IIS) | 10.99.0.30 |
+| FS01 | Enterprise File Server | 10.99.0.40 |
 
-## Project plan
-| Phase | Scope |
+**Hybrid workload strategy:** Selected infrastructure workloads are migrated to Azure, while the ERP application and file server remain on-premises to demonstrate hybrid connectivity and resource integration.
+
+## 5. Implementation Phases
+
+### Phase 1 – Azure Landing Zone & Governance
+- Organized Azure resources using dedicated Resource Groups and standardized tagging.
+- Implemented Azure Policy for governance and compliance.
+- Configured Microsoft Entra ID and Role-Based Access Control (RBAC).
+- Established Azure Cost Management budgets and alerts.
+
+### Phase 2 – Hub-and-Spoke Network Architecture
+- Designed a centralized Hub-and-Spoke network topology.
+- Separated production and management environments into dedicated Spoke networks.
+- Configured Virtual Networks, subnets, and VNet peering.
+- Implemented Network Security Groups (NSGs) and routing controls.
+- Applied network segmentation and least-privilege access principles.
+
+### Phase 3 – On-Premises Infrastructure Simulation
+- Deployed a Hyper-V host using nested virtualization.
+- Created the simulated enterprise environment with Windows Server workloads.
+- Configured internal networking and connectivity between workloads.
+
+### Phase 4 – Azure Migrate & Assessment
+- Established the Azure Migrate project.
+- Performed workload discovery and assessment.
+- Evaluated migration readiness and infrastructure requirements.
+- Developed migration waves and a workload migration strategy.
+
+### Phase 5 – Workload Migration
+- Prepared the migration environment and replication process.
+- Executed workload replication using Azure Migrate.
+- Performed test migrations to validate workload functionality.
+- Planned and executed production cutover for selected workloads.
+- Validated migrated services and data integrity.
+
+### Phase 6 – Hybrid Cloud Connectivity
+- Designed and implemented Site-to-Site VPN connectivity.
+- Configured Azure VPN Gateway and on-premises RRAS.
+- Established secure communication between Azure and on-premises networks.
+- Validated cross-environment application, database, and domain connectivity.
+
+### Phase 7 – Operations & Monitoring
+- Integrated Azure Monitor for infrastructure monitoring and alerting.
+- Configured Log Analytics for centralized log collection and analysis.
+- Integrated Azure Arc for centralized management of hybrid servers.
+- Established operational visibility across cloud and on-premises resources.
+
+### Phase 8 – Cloud Security
+- Integrated Microsoft Defender for Cloud.
+- Applied identity and access management best practices.
+- Implemented network security and resource protection controls.
+- Reviewed security posture and infrastructure configurations.
+
+### Phase 9 – Backup & Recovery
+- Configured Recovery Services Vault.
+- Integrated Azure Backup for workload protection.
+- Established backup policies and retention considerations.
+- Performed backup and restore validation.
+
+### Phase 10 – Disaster Recovery Strategy
+- Designed a disaster recovery architecture using Azure Site Recovery (ASR).
+- Defined recovery sequences and workload dependencies.
+- Established Recovery Time Objective (RTO) and Recovery Point Objective (RPO) targets.
+- Documented recovery procedures and failover planning.
+
+### Optional Extension – Azure Front Door
+- Evaluated Azure Front Door with Web Application Firewall (WAF) for global application delivery and edge security.
+
+## 6. Availability & Disaster Recovery Objectives
+
+The following targets define the intended recovery objectives for the business workloads.
+
+| Workload | Availability Target | RTO | RPO |
+|---|---|---|---|
+| ERP System | 99.9% | 2 Hours | 30 Minutes |
+| SQL Database | Business-critical | 1 Hour | 15 Minutes |
+| File Services | Business-critical | 4 Hours | 1 Hour |
+
+*Note: These are design targets, not measured production SLA or demonstrated ASR recovery results.*
+
+## 7. Technologies & Azure Services
+
+| Category | Technologies |
 |---|---|
-| 1 Landing Zone | Create resource groups; Apply policies, RBAC and budget |
-| 2 Network | Hub-spoke networks and subnets; Peerings, NSGs and route tables |
-| 3 On-premises simulation | Hyper-V host with internal NAT network; Build DC01, SQL01, ERP01 and FS01 |
-| 4 Discovery and assessment | Azure Migrate project and CSV import; Business case and assessment; Migration wave planning |
-| 5 Migration | Migrate DC01 and SQL01; Migrate ERP01 and FS01; validate data |
-| 6 Hybrid VPN | Remove hub-to-onprem peering; gateway public IP; VPN gateway, host NSG and RRAS; Local network gateway, connection, routes, DNS; Test ERP01 to DC01 and SQL01 |
-| 7 Monitoring and logs | Azure Arc, Log Analytics, Azure Monitor |
-| 8 Security | Defender for Cloud, storage TLS, admin password change |
-| 9 Backup and restore | Recovery Services vault, backup and restore test |
-| 10 Front Door | Front Door with WAF |
+| Cloud Platform | Microsoft Azure |
+| Identity & Governance | Microsoft Entra ID, RBAC, Azure Policy |
+| Networking | VNet, Hub-and-Spoke, VNet Peering, NSG, VPN Gateway, RRAS |
+| Migration | Azure Migrate |
+| Virtualization | Hyper-V, Nested Virtualization |
+| Hybrid Management | Azure Arc |
+| Monitoring | Azure Monitor, Log Analytics |
+| Security | Microsoft Defender for Cloud |
+| Backup | Azure Backup, Recovery Services Vault |
+| Disaster Recovery | Azure Site Recovery |
+| Edge Security | Azure Front Door, WAF (Optional) |
+| Automation & Management | Azure CLI, PowerShell |
 
-## Documents
-- `NileTech_Phased_Project_Plan.pdf`
-- `NileTech_DR_Runbook.pdf` (design procedure)
+## 8. Key Learning Outcomes
 
-## Lessons learned
-- Run guest configuration with PowerShell Direct (`Invoke-Command -VMName`), or it can land on the host.
-- An assessment from CSV data without performance figures gives unreliable sizing.
-- Never put passwords in scripts, documents or chats.
+- Designing and governing enterprise-scale Azure infrastructure.
+- Implementing secure Hub-and-Spoke network architectures.
+- Understanding workload discovery, assessment, and migration strategies.
+- Building hybrid cloud connectivity using Site-to-Site VPN.
+- Managing cloud and on-premises resources through centralized operations.
+- Implementing backup, recovery, and disaster recovery strategies.
+- Balancing cloud security, availability, and cost optimization.
+
+---
+
+**Project:** NileTech – Hybrid Cloud Migration & Disaster Recovery  
+**Author:** Ibrahim Hisham Alkhouly
